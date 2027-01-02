@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import express, { type Request, type Response } from "express";
+import taskRoute from './routes/tasks.routes';
 
 dotenv.config();
 
@@ -7,6 +8,7 @@ const app = express();
 const PORT = Number(process.env.PORT);
 
 app.use(express.json());
+app.use('/api/v1/tasks', taskRoute);
 
 app.get("/health", (_req: Request, res: Response) => {
   const resObj = {
